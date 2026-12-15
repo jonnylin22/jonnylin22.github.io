@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `);
 
     const page = location.pathname.split('/').pop() || 'index.html';
-    const isProject = ['portfolio.html', 'xcvr-board.html'].includes(page);
+    const isProject = document.body.dataset.section === 'projects';
     const activeTab = isProject ? 'projects.html' : page;
     for (const link of document.querySelectorAll('header nav a')) {
         if (link.getAttribute('href') === activeTab) {
