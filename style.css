@@ -24,7 +24,7 @@ nav {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 16px;
-    flex: 0 1 70%;
+    flex: 0 1 800px;
     justify-content: space-between;
     color: #555;
     font: .875rem/1.5 Arial, sans-serif;
@@ -53,7 +53,7 @@ img { display: block; max-width: 100%; height: auto; }
     stroke-linejoin: round;
 }
 .project:hover strong { text-decoration: underline; }
-@media (max-width: 850px) {
+@media (max-width: 960px) {
     header { display: block; }
     nav { margin-top: 22px; justify-content: flex-start; gap: 12px 22px; }
     h1 { margin: 36px 0 28px; overflow-wrap: anywhere; }
@@ -65,3 +65,23 @@ img { display: block; max-width: 100%; height: auto; }
     .project { gap: 14px; overflow-wrap: anywhere; }
     .project strong { font-size: 1rem; }
 }
+
+.github-profile { display: inline-flex; align-items: center; gap: 16px; }
+.github-profile img { border-radius: 50%; }
+.repositories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+.repositories a {
+    padding: 22px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    color: #555;
+}
+.repositories strong { display: block; margin-bottom: 6px; }
+.repositories a:is(:hover, :focus-visible) { border-color: #555; }
+.repositories a:hover strong { text-decoration: underline; }
