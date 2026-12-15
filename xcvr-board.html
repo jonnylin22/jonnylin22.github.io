@@ -1,28 +1,17 @@
-<html>
-    <head> 
-        <title> Jonathan's Website</title>
-        <link rel="icon" type="image/akatsuki-icon" href="images/akatsuki.png">
-        <meta charset="utf-8">
-        <link rel="stylesheet" href="style.css">
-        <script src="navbar.js"></script>
-    </head>
-    <body>
-
-        <main>
-            <section id="slides-section">
-                <!-- <h1>Projects Portfolio Presentation</h1> -->
-                <div id="slides-container" aria-live="polite"></div>
-            </section>
-        </main>
-
-        <style>
-            :root { --button-width: 200px; }
-            #slides-section { max-width:1100px; margin:32px auto; padding:0 16px; }
-            #slides-section h1 { text-align:center; margin-bottom:12px; }
-            #slides-container img { display:block; margin:18px auto; max-width:100%; height:auto; box-shadow:0 6px 18px rgba(0,0,0,0.12); border-radius:6px; }
-            #source img { display:block; margin:18px auto; max-width:100%; height:auto; box-shadow:0 6px 18px rgba(0,0,0,0.12); border-radius:6px; }
-        </style>
-
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CubeSat RF Transceiver Board | Jonathan Lin</title>
+    <link rel="icon" href="images/akatsuki.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>CubeSat RF Transceiver Board</h1>
+        <div id="slides-container"></div>
         <script>
             // List of slide image filenames (keeps order)
             const slideFiles = [
@@ -82,6 +71,7 @@
 
             slideFiles.forEach((fname, idx) => {
                 const img = document.createElement('img');
+                img.loading = 'lazy';
                 img.alt = `Slide ${idx + 1}`;
                 // Use encodeURI to safely handle spaces and special chars
                 img.src = encodeURI('project-pics/CubeSat-XCVR-Board/' + fname);
@@ -89,7 +79,6 @@
             });
         </script>
 
-    </body>
-
+    </main>
+</body>
 </html>
-

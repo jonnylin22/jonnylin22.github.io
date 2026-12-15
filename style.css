@@ -1,178 +1,56 @@
-h1 {
-    font-size: 3.5em;
-    font-family: 'Courier New', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
-    font-weight: 500;
-    text-shadow: 0.03em 0 0 currentColor;
-    font-weight: bold;
-    margin: 0;
-}
-
-p {
-    font-size: 1.5em;
-    font-family: 'Courier New', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
-    margin: 10px 0;
-    line-height: 1.6;
-    max-width: 50ch;
-}
-
-div {
-    font-family: 'Courier New', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
-    font-weight: 1000;  
-    font-weight: normal;
-}
-
-#profile_pic {
-    height: 400px;
-    width: 400px;
-    border-radius: 50%;
-}
-
-.container {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
-}
-
-body{
-    color: rgb(0, 0, 0);
-    font-family: 'Courier New', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
-    font-weight: 600;
-    text-shadow:
-        0.03em 0 0 currentColor,
-        -0.03em 0 0 currentColor;
-    font-weight: bolder;
-    margin: 0;
-    padding: 0;
-    height: 100vh;
-}
-
 body {
-    background-color: #F2F0EF;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: clamp(32px, 8.5vw, 108px) 5vw 64px;
+    background: white;
+    color: #232323;
+    font: 1rem/1.55 system-ui, sans-serif;
 }
-
-main {
-    width: 100%;
-    height: 100%;
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: #111; }
+.name, h1, h2 {
+    font: normal 2rem/1.2 Georgia, "DejaVu Serif", serif;
+    color: #232323;
 }
-
-/* Link styling */
-a {
-    color: #00bfff; /* Unvisited link color (deep sky blue) */
-    text-decoration: none;
-}
-
-a:visited {
-    color: #9370db; /* Visited link color (medium purple) */
-}
-
-a:hover {
-    color: #ff6347; /* Hover color (tomato red) */
-    text-decoration: underline;
-    background-color: rgba(255, 255, 255, 0.1); /* Light highlight on hover */
-}
-
-a:active {
-    color: #ffd700; /* Active/clicked color (gold) */
-}
-
-.social-icon {
-    height: 50px;
+header {
     display: flex;
-    gap: 10px; /* Spacing between icons */
-}
-
-.icon {
-    position: relative;
-    display: inline-block;
-}
-
-.icon img {
-    width: 50px; /* Icon size */
-    height: 50px;
-    transition: transform 0.1s ease; /* Smooth zoom effect */
-}
-
-.icon:hover img {
-    transform: scale(1.1); /* Slight zoom effect on hover */
-}
-
-.icon::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 60px; /* Adjust for circle size */
-    height: 60px; /* Adjust for circle size */
-    border: 2px solid white; /* Circle color */
-    border-radius: 50%; /* Makes the border circular */
-    transform: translate(-50%, -50%) scale(0); /* Hidden initially */
-    transition: transform 0.3s ease; /* Smooth appearance */
-    pointer-events: none; /* Ensure it doesn't block clicks */
-}
-
-.icon:hover::after {
-    transform: translate(-50%, -50%) scale(1); /* Circle appears on hover */
-}
-
-.center-container {
-    display: flex;         /* Activate Flexbox */
-    justify-content: center; /* Center horizontally */
-    align-items: center;     /* Center vertically */
-    height: 100vh;           /* Make the container full viewport height */
-    width: 100%;             /* Ensure container spans full width */
-    margin: 0;               /* Remove default body margins if any */
-}
-
-img {
-    max-width: 100%;         /* Ensure image is responsive */
-    height: auto;
-}
-
-.center-img {
-    display: block;  /* Images are inline by default; make it a block element */
-    margin-left: auto; /* Push from the left */
-    margin-right: auto; /* Push from the right */
-    max-width: 100%;
-    height: auto;
-    /* Add vertical margin if needed */
-    margin-top: 50px;
-    margin-bottom: 50px;
-}
-
-.responsive-img {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-height: 800px;
-    width: auto;
-
-}
-
-#Home-page {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 100px;
-    height: 100vh;
-    width: 100%;
-    padding: 0 50px;
-    box-sizing: border-box;
+    gap: 32px;
 }
-
-#Home-page > div {
+.name { font-size: clamp(1.65rem, 2.7vw, 2.125rem); white-space: nowrap; }
+header a { text-decoration: none; }
+nav {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    flex: 0 1 70%;
+    justify-content: space-between;
+    color: #555;
+    font: .875rem/1.5 Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .05em;
 }
-
-#Home-page::before {
-    content: '';
-    flex: 1;
+nav a[aria-current] { color: #000; }
+nav a:hover { text-decoration: underline; }
+h1 { margin: clamp(48px, 7vw, 90px) 0 56px; font-size: clamp(2.25rem, 4vw, 3rem); }
+h2 { margin: 1em 0 .4em; }
+p { margin: 1.1em 0; }
+strong { color: #151515; font-size: 1.1rem; font-weight: 600; }
+img { display: block; max-width: 100%; height: auto; }
+.portrait { width: 85%; max-width: 1024px; margin: clamp(56px, 9vw, 116px) auto 30px; aspect-ratio: 16/9; object-fit: cover; object-position: center 49%; }
+#slides-container img { margin-bottom: 24px; }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.project { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+.project img { width: 36%; }
+.project:hover strong { text-decoration: underline; }
+@media (max-width: 850px) {
+    header { display: block; }
+    nav { margin-top: 22px; justify-content: flex-start; gap: 12px 22px; }
+    h1 { margin: 36px 0 28px; overflow-wrap: anywhere; }
+    .portrait { margin: 0 auto 22px; }
 }
-
-#Home-page::after {
-    content: '';
-    flex: 1;
+@media (max-width: 600px) {
+    .portrait { aspect-ratio: 3/2; }
+    .gallery { grid-template-columns: 1fr; }
 }

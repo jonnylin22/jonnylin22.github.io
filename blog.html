@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog | Jonathan Lin</title>
+    <link rel="icon" href="images/akatsuki.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Blog</h1>
+        <article>
+            <h2>Designing the CubeSat radio board</h2>
+            <p>For UC Irvine’s CubeSat, I needed to fit the transmit and receive paths on one board. The transmit path uses a power amplifier to boost the outgoing signal. On the receive side, a low-noise amplifier brings up weak signals while adding as little noise as possible.</p>
+            <p>One design decision was how to arrange the four layers of the board. The distance between a signal trace and its ground plane affects the trace’s impedance. I designed the stackup around a target of 50 Ω for the RF traces.</p>
+            <p><a href="xcvr-board.html">See the schematics and board layout</a></p>
+        </article>
+    </main>
+</body>
+</html>
