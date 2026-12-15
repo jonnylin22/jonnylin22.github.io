@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CV | Jonathan Lin</title>
+    <link rel="icon" href="images/akatsuki.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cv.css">
+    <script src="navbar.js" defer></script>
+    <script src="cv.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="cv-title">
+        <h1>CV</h1>
+        <a href="resume.pdf" download>Download résumé (PDF) ↓</a>
+    </div>
+    <p id="cv-status" role="status" hidden></p>
+    <div class="cv-layout" data-snapshot="4f52f75ac4042492fd3d2c4c1c029c2b1820d0a00403122b864c85bb7de29795">
+        <nav aria-label="CV sections">
+            <a href="#contact">Contact</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#personal-projects">Personal Projects</a>
+            <a href="#activities">Activities</a>
+        </nav>
+        <div>
+            <section id="contact">
+                <h2>Contact</h2>
+                <dl>
+                    <dt>Email</dt><dd><a href="mailto:linjonathan22@gmail.com">linjonathan22@gmail.com</a></dd>
+                    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/linjonathan001/">Jonathan Lin</a></dd>
+                    <dt>GitHub</dt><dd><a href="https://github.com/jonnylin22">@jonnylin22</a></dd>
+                </dl>
+            </section>
+<section id="education"><h2>Education</h2>
+<article><span>Sept 2023 – June 2027</span><div><h3>University of California, Irvine</h3>Bachelor of Science in Computer Engineering · GPA: 3.78 / 4.00
+        <ul><li>Honors: Campuswide Honors Collegium, Dean’s Honor List (all quarters), IEEE-HKN (Eta Kappa Nu) Honor’s Society</li><li>Relevant Coursework: Circuit Networks I/II, Semiconductor Electronics I/II, Operating Systems, Signals and Systems I/II</li></ul></div></article></section>
+<section id="skills"><h2>Skills</h2>
+<dl><dt>Software Tools</dt><dd>Altium Designer, KiCad, Xilinx Vivado, Docker, LTSpice, GNU Radio, TinkerCad, Arduino IDE, Git, STM32Cube</dd><dt>Test Equipment</dt><dd>Spectrum Analyzer, Multimeter, Power Supply, Signal Generator, Oscilloscope, Soldering Iron, Breadboard</dd><dt>Languages</dt><dd>Python, C/C++, Java, RISC-V Assembly, System Verilog, MATLAB</dd></dl></section>
+<section id="experience"><h2>Experience</h2>
+<article><span>June 2026 – Sept 2026<small class="cv-location">Pasadena, CA</small></span><div><h3>NASA Jet Propulsion Laboratory</h3>Deep Space Network Signal Processing Systems Intern (361C)
+        <ul><li>Characterized hardware performance specifications of Ettus X440 USRP SDR for NASA DSN wideband downlink receivers.</li><li>Benchmarked RF performance, cross-talk, phase noise, ADC spurs, and 10GbE throughput against DSN mission standards.</li><li>Engineered automated DSP and DAQ test pipelines using Python, C, and bash to execute real-time peak detection and FFT analyses.</li></ul></div></article><article><span>Sept 2026 – Dec 2026<small class="cv-location">Pasadena, CA</small></span><div><h3>NASA Jet Propulsion Laboratory</h3>Power Electronics Intern (345D)
+        <ul><li>Reworked and modified prototype power electronics PCBs to prepare hardware for power on and functional validation.</li><li>Implemented auxiliary circuitry to support controlled power cycling and proper power sequencing during prototype hardware testing.</li></ul></div></article><article><span>June 2025 – Aug 2025<small class="cv-location">Tokyo, Japan</small></span><div><h3>InfoStellar</h3>Radio Frequency Engineering Intern
+        <ul><li>Developed signal detection pipelines in GNU Radio and Python to extract features such as bandwidth and SNR from IQ data.</li><li>Developed and trained an XCiT1d-based Automatic Modulation Classification pipeline using TorchSig and the Sig53 dataset.</li><li>Captured and analyzed live RF signals with RTL-SDR hardware through GNU Radio to visualize real-time spectrum activity.</li><li>Utilized PySDR principles to perform Python signal processing tasks such as filter design, IQ processing, and PSD analysis.</li></ul></div></article></section>
+<section id="projects"><h2>Projects</h2>
+<article><span>Jan 2025 – March 2027<small class="cv-location">Irvine, CA</small></span><div><h3>CubeSat, UC Irvine</h3>Communications Team Lead and Hardware Engineer
+        <ul><li>Designed multi-layer RF PCBs from component research to schematic design and PCB layout in Altium Designer and KiCad.</li><li>Developed 4-layer stack-up to meet 50 Ω impedance matching and RF transmission line signal integrity.</li><li>Integrated custom RF power amplifier, RF switch, RF low noise amplifier, and transceiver ICs to create RF comms board.</li><li>Designed 2-layer RF Power Amplifier breakout board to support communication systems testing and verification.</li><li>Managed team of 7 engineers to meet quarterly goals by holding weekly meetings and assigning clear actionable tasks.</li></ul></div></article><article><span>Oct 2025 – July 2027<small class="cv-location">Irvine, CA</small></span><div><h3>CanSat, UC Irvine</h3>Controls Software Team Lead and Controls Engineer
+        <ul><li>Designed and assembled a ground controls station hardware system with Raspberry Pi 4B, buttons, switches, and LCD screen.</li><li>Wrote Python programs on RPi 4 to listen for GPIO switching events and trigger actions such as XBee radio communication.</li><li>Researched and purchased COTS hardware for ground station such as LCD and HDMI converter board to interface with Pi 4.</li><li>Collaborated with mechanical subteam to design custom enclosure and integrate hardware into final ground station build.</li></ul></div></article><article><span>Sept 2026 – March 2027<small class="cv-location">Irvine, CA</small></span><div><h3>EECS Senior Engineering Capstone - Free-Space Optical Communications</h3>Embedded Systems Engineer
+        <ul><li>Developed system architecture, block diagrams, and requirements for an adaptive free-space optical communication link.</li><li>Evaluated SFP transceivers, optical components, and embedded controllers for system integration and performance.</li><li>Conducted fiber-optic Ethernet tests using UDP traffic and packet analysis to investigate unidirectional link constraints.</li></ul></div></article><article><span>Jan 2026 – July 2026<small class="cv-location">Irvine, CA</small></span><div><h3>Atma Robotics</h3>Electrical Engineer
+        <ul><li>Designed, laid out, and fabricated a 6-layer, 3-phase motor driver PCB with CAN bus comms in KiCad.</li><li>Built a custom web GUI and serial/CAN communications interface for real-time control of BLDC motor controllers.</li><li>Partnered with SWE/MechE teams to place 3rd of 100 teams and win $5,000 at the Beall business pitch competition.</li></ul></div></article><article><span>Oct 2025 – June 2026<small class="cv-location">Irvine, CA</small></span><div><h3>Micromouse, UC Irvine IEEE Student Branch</h3>Embedded Systems Engineer
+        <ul><li>Designed and assembled a 2-layer PCB in KiCad featuring voltage regulators and IR sensor arrays through SMD soldering.</li><li>Developed and simulated a floodfill pathfinding algorithm integrated into the embedded control firmware.</li><li>Programmed STM32 in C/C++ to interface with IR sensors, encoders, and motor drivers for autonomous maze navigation.</li></ul></div></article><article><span>Sept 2024 – May 2025<small class="cv-location">Irvine, CA</small></span><div><h3>Open Project Space, UC Irvine IEEE Student Branch</h3>Embedded Systems Engineer
+        <ul><li>Built IoT devices using ESP32C3 dev boards utilizing I2C, SPI, and UART embedded systems communication protocols.</li><li>Designed ESP32 microcontroller based wireless rover remote control PCB using KiCad and assembled PCBA via soldering.</li><li>Assembled and wired a remote-controlled rover driven by DC motors, wirelessly connected via ESP32-NOW WiFi protocol.</li></ul></div></article><article><span>Sept 2025 – Dec 2025<small class="cv-location">Irvine, CA</small></span><div><h3>UCI Cybersecurity Policy and Research Institute Lab</h3>Undergraduate Software Researcher
+        <ul><li>Automated IDS configuration and testing using Python, Bash, and OpenSearch REST APIs.</li><li>Developed scripts to deploy 21 Sigma detection rules, custom log types, and OpenSearch detectors.</li><li>Built testing and cleanup utilities for Docker-based security analytics and log ingestion pipelines.</li></ul></div></article></section>
+<section id="personal-projects"><h2>Personal Projects</h2>
+<article><span>Sept 2025 – Dec 2025</span><div><h3>Autonomous FPV Drone</h3>
+        <ul><li>Applied practical concepts of controls, embedded, and RF comms systems to build an autonomous capable FPV drone.</li><li>Assembled quadcopter electronics by soldering and integrating flight controller, ESCs, motors, GPS, and telemetry modules.</li></ul></div></article><article><span>Mar 2025 – July 2025</span><div><h3>Remote Controlled Light Switch</h3>
+        <ul><li>Built household light switch controller and receiver stations to wirelessly control the light switch using servo motor actuation.</li><li>Wrote 200+ lines of C++ in Arduino IDE to setup and control servo motors wirelessly over ESP32-NOW IoT protocol.</li></ul></div></article></section>
+<section id="activities"><h2>Activities</h2>
+<article><span>May 2025 – March 2027</span><div><h3>Project Coordinator | UC Irvine IEEE Student Branch</h3>
+        <ul><li>Led interactive workshop on servo motor control via ESP32 devboard for embedded systems hackathon participants.</li><li>Designed and led a programmable USB to I2C protocol keychain beginner PCB design workshop for 70 UCI EECS students.</li><li>Hosted a beginner RF transceiver PCB workshop teaching fundamentals of RF theory and RF PCB design for 50 students.</li></ul></div></article><article><span>July 2025 – March 2027</span><div><h3>Secretary | UC Irvine IEEE-HKN (Eta Kappa Nu) Student Chapter</h3>
+        <ul><li>Developed and delivered introduction to PCB design workshop for 20+ students.</li><li>Planned and hosted social and professional networking events for Electrical Engineering and Computer Science students.</li></ul></div></article></section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

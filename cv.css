@@ -1,0 +1,90 @@
+.cv-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: clamp(36px, 6vw, 80px) 0 36px;
+}
+.cv-title h1 { margin: 0; }
+.cv-title a { font-size: .94rem; }
+.cv-layout {
+    display: grid;
+    grid-template-columns: 18% minmax(0, 1fr);
+    gap: 4%;
+    align-items: start;
+}
+.cv-layout nav { position: sticky; top: 24px; }
+.cv-layout nav a {
+    display: block;
+    padding: 9px 16px;
+    border-left: 2px solid #eee;
+    text-decoration: none;
+    color: #616161;
+}
+.cv-layout nav a:hover { color: black; }
+.cv-layout nav a[aria-current] {
+    color: black;
+    border-color: currentColor;
+    background: #f6f6f5;
+    font-weight: 600;
+}
+section {
+    scroll-margin-top: 24px;
+    padding: clamp(18px, 3vw, 36px);
+    border: 1px solid #dededc;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+section + section { margin-top: 24px; }
+h2 { margin: 0 0 24px; font-size: 1.8rem; }
+h3 { margin: 0 0 4px; font-size: 1.1rem; }
+dl, article {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 12px 24px;
+    margin: 0;
+}
+dt, article span { color: #595959; font-size: .92rem; }
+dd { margin: 0; }
+article + article { margin-top: 24px; padding-top: 24px; border-top: 1px solid #eee; }
+article p, ul { margin: 12px 0 0; }
+ul { padding-left: 1.2em; }
+li + li { margin-top: 6px; }
+@media (max-width: 900px) {
+    .cv-layout { display: block; }
+    .cv-layout nav {
+        display: flex;
+        flex-wrap: wrap;
+        top: 0;
+        background: white;
+        padding: 8px 0;
+        margin-bottom: 16px;
+    }
+    .cv-layout nav a {
+        padding: 6px 9px;
+        font-size: .875rem;
+        border-left: none;
+        border-bottom: 2px solid #eee;
+    }
+    section { scroll-margin-top: calc(var(--nav-height, 104px) + 12px); }
+}
+@media (max-width: 680px) {
+    article, dl { grid-template-columns: 1fr; gap: 4px; }
+    dd + dt { margin-top: 10px; }
+}
+
+.cv-location {
+    display: flex;
+    align-items: baseline;
+    gap: .35em;
+    margin-top: .3em;
+    font-size: .875rem;
+    color: #000;
+}
+.cv-location::before {
+    content: "";
+    flex: none;
+    width: .8em;
+    height: 1em;
+    transform: translateY(.14em);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath fill-rule='evenodd' d='M8 20S0 12 0 8a8 8 0 1 1 16 0c0 4-8 12-8 12ZM8 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="experience.html">Experience</a>
                 <a href="projects.html">Projects</a>
                 <a href="repositories.html">Repositories</a>
-                <a href="resume.pdf">CV</a>
+                <a href="cv.html">CV</a>
                 <a href="photos.html">Photos</a>
                 <a href="blog.html">Blog</a>
             </nav>

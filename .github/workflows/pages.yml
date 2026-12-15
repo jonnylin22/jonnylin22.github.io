@@ -1,0 +1,44 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil libheif-examples libheif-plugin-libde265
+      - name: Assemble site and build gallery
+        run: |
+          rsync -a --exclude='.git*' --exclude='/gallery/' ./ "$RUNNER_TEMP/portfolio/"
+          cd "$RUNNER_TEMP/portfolio"
+          /usr/bin/python3 scripts/gallery.py
+          rsync -a --exclude='/scripts/' ./ "$GITHUB_WORKSPACE/_site/"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
