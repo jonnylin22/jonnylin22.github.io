@@ -2,6 +2,17 @@ const sectionNav = document.querySelector('.cv-layout nav');
 let links = [...sectionNav.querySelectorAll('a')];
 let sections = links.map(link => document.querySelector(link.hash));
 
+const headingObserver = new ResizeObserver(([heading]) => {
+    heading.target.parentElement.style.setProperty("--heading-center", heading.contentRect.width / 2 + "px");
+});
+
+function alignEmblem() {
+    headingObserver.disconnect();
+    const heading = document.querySelector("#education h2");
+    if (heading) headingObserver.observe(heading);
+}
+alignEmblem();
+
 function highlightSection() {
     const offset = sectionNav.offsetHeight + 36;
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -52,6 +63,7 @@ async function refreshCV() {
     template.innerHTML = renderResume(pages);
     const contact = document.getElementById('contact');
     contact.parentElement.replaceChildren(contact, template.content);
+    alignEmblem();
     sections = [...document.querySelectorAll('.cv-layout section')];
     links = sections.map(section => {
         const link = document.createElement('a');

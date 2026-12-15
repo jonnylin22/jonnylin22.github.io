@@ -20,17 +20,27 @@ function rows(items) {
     return lines.map(row => row.columns);
 }
 
+const teamSites = new Map([
+    ['CubeSat, UC Irvine', 'https://ucicubesat.com/'],
+    ['CanSat, UC Irvine', 'https://www.cansatuci.com/']
+]);
+
 function entry(lines, bullets) {
     const fields = lines.flat();
     const index = fields.findIndex(field => /\d{4}\s*[-–—]\s*.+/i.test(field));
     if (index < 0) throw new Error('Missing date range in résumé entry');
     const [dates] = fields.splice(index, 1);
     const title = fields.shift();
+    const site = teamSites.get(title);
+    const heading = site ? `<a href="${site}" target="_blank" rel="noopener noreferrer">${title}</a>` : title;
     // A location shares the organization row when dates are on the role row.
     const location = lines[0].length === 2 && index >= 2 ? fields.shift() : '';
     const place = location ? `<small class="cv-location">${location}</small>` : '';
+    const emblem = /^University of California,? Irvine$/i.test(title)
+        ? '<img class="school-emblem" src="symbols/uci-symbol.png" width="90" height="90" alt="">'
+        : '';
     const points = bullets.map(text => `<li>${text}</li>`).join('');
-    return `<article><span>${dates}${place}</span><div><h3>${title}</h3>${fields.join(' · ')}
+    return `<article><span>${dates}${place}${emblem}</span><div><h3>${heading}</h3>${fields.join(' · ')}
         ${points ? '<ul>' + points + '</ul>' : ''}</div></article>`;
 }
 
