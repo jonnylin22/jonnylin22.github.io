@@ -50,8 +50,11 @@ def build(files):
         source = files[name]
         digest = hashlib.sha256(source.read_bytes()).hexdigest()[:20]
         target = folder / f'{digest}.webp'
-        width, height = thumbnail(source, target)
-        url = target.relative_to(ROOT).as_posix()
+        try:
+            width, height = thumbnail(source, target)
+        except (subprocess.CalledProcessError, OSError) as e:
+            print(f"WARNING: Skipping {source}: {e}")
+            continue        url = target.relative_to(ROOT).as_posix()
         alt = html.escape(captions.get(name, source.stem.replace('_', ' ').replace('-', ' ')))
         lazy = '' if i in (0, len(order)//2, (len(order)+1)//2) else ' loading="lazy"'
         cards.append(f'            <a href="{url}">\n'
