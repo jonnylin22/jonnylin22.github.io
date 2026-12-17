@@ -19,12 +19,14 @@ jobs:
       - name: Install image tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-pil libheif-examples libheif-plugin-libde265
+          sudo apt-get install -y python3-venv
+          python3 -m venv "$RUNNER_TEMP/gallery-venv"
+          "$RUNNER_TEMP/gallery-venv/bin/python" -m pip install --only-binary=:all: Pillow pillow-heif
       - name: Assemble site and build gallery
         run: |
           rsync -a --exclude='.git*' --exclude='/gallery/' ./ "$RUNNER_TEMP/portfolio/"
           cd "$RUNNER_TEMP/portfolio"
-          /usr/bin/python3 scripts/gallery.py
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/gallery.py
           rsync -a --exclude='/scripts/' ./ "$GITHUB_WORKSPACE/_site/"
       - uses: actions/upload-pages-artifact@v4
         with:

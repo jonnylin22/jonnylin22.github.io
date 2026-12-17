@@ -9,6 +9,9 @@ import tempfile
 import time
 
 from PIL import Image, ImageOps
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / 'images'
@@ -28,7 +31,10 @@ def thumbnail(source, target):
     with tempfile.TemporaryDirectory() as tmp:
         if source.suffix.lower() in {'.heic', '.heif'}:
             decoded = Path(tmp) / 'photo.png'
-            subprocess.run(['heif-convert', source, decoded], check=True, stdout=subprocess.DEVNULL)
+            with Image.open(source) as image:
+                image = ImageOps.exif_transpose(image)
+                image.convert('RGB').save(decoded, 'PNG')
+            # subprocess.run(['heif-convert', source, decoded], check=True, stdout=subprocess.DEVNULL)
             source = decoded if decoded.exists() else sorted(Path(tmp).glob('photo*.png'))[0]
         with Image.open(source) as photo:
             photo.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
