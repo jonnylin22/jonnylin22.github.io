@@ -28,20 +28,19 @@ def thumbnail(source, target):
     if target.exists():
         with Image.open(target) as photo:
             return photo.size
-    with tempfile.TemporaryDirectory() as tmp:
-        if source.suffix.lower() in {'.heic', '.heif'}:
-            decoded = Path(tmp) / 'photo.png'
-            with Image.open(source) as image:
-                image = ImageOps.exif_transpose(image)
-                image.convert('RGB').save(decoded, 'PNG')
-            # subprocess.run(['heif-convert', source, decoded], check=True, stdout=subprocess.DEVNULL)
-            source = decoded if decoded.exists() else sorted(Path(tmp).glob('photo*.png'))[0]
-        with Image.open(source) as photo:
-            photo.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
-            output = ImageOps.exif_transpose(photo)
-            output.info.clear()
-            output.save(target, 'WEBP', quality=84)
-            return output.size
+
+    with Image.open(source) as photo:
+        output = ImageOps.exif_transpose(photo)
+
+        output.thumbnail(
+            (1800, 1800),
+            Image.Resampling.LANCZOS
+        )
+
+        output.info.clear()
+        output.save(target, 'WEBP', quality=84)
+
+        return output.size
 
 
 def build(files):
@@ -56,11 +55,12 @@ def build(files):
         source = files[name]
         digest = hashlib.sha256(source.read_bytes()).hexdigest()[:20]
         target = folder / f'{digest}.webp'
+
         try:
             width, height = thumbnail(source, target)
-        except (subprocess.CalledProcessError, OSError) as e:
+        except (OSError, ValueError, RuntimeError) as e:
             print(f"WARNING: Skipping {source}: {e}")
-            continue        
+            continue       
         
         url = target.relative_to(ROOT).as_posix()
         alt = html.escape(captions.get(name, source.stem.replace('_', ' ').replace('-', ' ')))
